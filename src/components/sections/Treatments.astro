@@ -1,0 +1,45 @@
+---
+import TreatmentCard from "@/components/ui/TreatmentCard.astro";
+import { treatments } from "@/data/content";
+
+interface Props {
+  /** Cuántos mostrar (el inicio muestra 4; la página de tratamientos, todos) */
+  limit?: number;
+  /** Ocultar el encabezado (en la página de tratamientos ya hay uno) */
+  bare?: boolean;
+}
+const { limit, bare = false } = Astro.props;
+const list = limit ? treatments.slice(0, limit) : treatments;
+---
+
+<section class="section" id="tratamientos">
+  {!bare && (
+    <header class="head">
+      <div>
+        <p class="eyebrow">Tratamientos</p>
+        <h2 data-split>Lo que hacemos, <em>explicado simple.</em></h2>
+      </div>
+      <div class="aside">
+        <p>Los tratamientos que más nos piden. Precios de referencia, sin letra chica: el monto final lo ves por escrito en tu primera visita.</p>
+        <a href="/tratamientos" class="link-arrow">Ver los {treatments.length} tratamientos →</a>
+      </div>
+    </header>
+  )}
+
+  <div class:list={["grid", { "grid--3": !limit }]} data-treat>
+    {list.map((t) => <TreatmentCard treatment={t} />)}
+  </div>
+</section>
+
+<style>
+  .head { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: clamp(32px, 4vw, 52px); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); max-width: 18ch; }
+  .aside p { max-width: 44ch; margin-bottom: 14px; color: var(--ink-2); font-size: .98rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 1100px) {
+    .head { grid-template-columns: 1fr; }
+    .grid, .grid--3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .grid, .grid--3 { grid-template-columns: 1fr; } }
+</style>

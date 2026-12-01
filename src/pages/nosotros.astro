@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import Gallery from "@/components/sections/Gallery.astro";
+import { doctors, images } from "@/data/content";
+import { site } from "@/data/site";
+
+const heroStats = [
+  { k: "2011", v: "abrimos en Av. Larco" },
+  { k: "5 200+", v: "pacientes atendidos" },
+  { k: "4.9 ★", v: "612 reseñas en Google" },
+];
+
+const values = [
+  { title: "Explicamos todo", text: "Antes de cada procedimiento te mostramos qué vamos a hacer y por qué, con fotos de tu propia boca." },
+  { title: "Precio por escrito", text: "Recibes un presupuesto cerrado por fases. Si algo cambia, lo conversamos antes, nunca después." },
+  { title: "Sin apuros", text: "Agendamos con margen para que nadie espere y cada cita dure lo que tiene que durar." },
+];
+
+const timeline = [
+  { year: "2011", title: "El primer sillón", text: "La Dra. Valeria abre un consultorio pequeño en Av. Larco." },
+  { year: "2015", title: "Crece el equipo", text: "Sumamos ortodoncia y odontopediatría." },
+  { year: "2019", title: "Todo digital", text: "Escáner 3D, radiografía de baja dosis y fichas en tablet." },
+  { year: "Hoy", title: "Cuatro consultorios", text: "Más de 5 000 pacientes y la misma forma de atender." },
+];
+
+const bios = [
+  "Rehabilita sonrisas completas con coronas y carillas. 18 años de experiencia.",
+  "Especialista en alineadores invisibles. Más de 900 casos terminados.",
+  "Atiende a niños desde el primer diente, con paciencia y mucho juego.",
+  "Implantes guiados por computadora y cirugía con sedación consciente.",
+];
+
+const c = site.company;
+const company = [
+  { label: "Razón social", value: c.legalName },
+  { label: "RUC", value: c.ruc },
+  { label: "Domicilio fiscal", value: c.fiscalAddress },
+  { label: "Directora médica", value: `${c.director} · ${c.directorLicense}` },
+  { label: "Registro RENIPRESS", value: c.renipress },
+  { label: "Inicio de actividades", value: c.founded },
+  { label: "Teléfono", value: site.phone },
+  { label: "Correo", value: site.email },
+];
+---
+
+<BaseLayout title="Sobre nosotros · Alba Estudio Dental" description="Historia, valores, especialistas y datos de la empresa Alba Estudio Dental S.A.C.">
+  <PageHero
+    eyebrow="Sobre nosotros"
+    title="Una clínica pequeña, <em>a propósito.</em>"
+    lead="Preferimos atender bien a menos personas que rápido a muchas. Así trabajamos desde 2011 en Miraflores."
+  >
+    <ul slot="aside" class="hero-stats">
+      {heroStats.map((s) => <li><b>{s.k}</b><span>{s.v}</span></li>)}
+    </ul>
+  </PageHero>
+
+  <!-- Historia: texto + collage -->
+  <section class="section story">
+    <div class="story-text">
+      <p class="eyebrow">Nuestra historia</p>
+      <h2 data-split>Empezamos con <em>un solo sillón.</em></h2>
+      <p>En 2011 la Dra. Valeria Ríos abrió un consultorio pequeño con una idea simple: que ir al dentista dejara de dar miedo. Explicar cada paso, cobrar lo que se dice y no apurar a nadie.</p>
+      <p>Hoy somos cuatro especialistas y atendemos a familias completas, pero seguimos trabajando igual que el primer día.</p>
+      <blockquote>“Prefiero atender a menos pacientes y explicarle todo a cada uno.” <cite>— Dra. Valeria Ríos</cite></blockquote>
+    </div>
+    <div class="story-media">
+      <div class="img img--a"><Image src={images.clinica1} alt="Consultorio de Alba" widths={[500, 900]} sizes="(max-width: 1000px) 60vw, 28vw" /></div>
+      <div class="img img--b"><Image src={doctors[0].photo} alt={doctors[0].name} widths={[400, 700]} sizes="(max-width: 1000px) 45vw, 20vw" /></div>
+    </div>
+  </section>
+
+  <!-- Recorrido en el tiempo -->
+  <section class="section">
+    <p class="eyebrow">Recorrido</p>
+    <h2 class="h2" data-split>De un sillón <em>a cuatro consultorios.</em></h2>
+    <ol class="timeline">
+      {timeline.map((t, i) => (
+        <li class:list={{ now: i === timeline.length - 1 }} data-reveal>
+          <span class="year">{t.year}</span>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Valores -->
+  <section class="section values-wrap">
+    <div>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 class="h2" data-split>Tres cosas que <em>no negociamos.</em></h2>
+    </div>
+    <div class="values">
+      {values.map((v) => (
+        <article class="value" data-reveal>
+          <h3>{v.title}</h3>
+          <p>{v.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Especialistas: formato lista, distinto al del inicio -->
+  <section class="section" id="equipo">
+    <p class="eyebrow">Especialistas</p>
+    <h2 class="h2" data-split>Quién te <em>va a atender.</em></h2>
+    <div class="team">
+      {doctors.map((d, i) => (
+        <article class="doc" data-reveal>
+          <div class="doc-photo"><Image src={d.photo} alt={d.name} widths={[240, 420]} sizes="160px" /></div>
+          <div>
+            <h3>{d.name}</h3>
+            <p class="role">{d.role}</p>
+            <p class="bio">{bios[i]}</p>
+            <span class="license">{d.license}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Gallery />
+
+  <!-- Datos de la empresa -->
+  <section class="section" id="empresa">
+    <div class="company">
+      <div>
+        <p class="eyebrow">Datos de la empresa</p>
+        <h2 class="h2" data-split>Información <em>legal.</em></h2>
+        <p class="note">Datos ficticios usados con fines de práctica.</p>
+      </div>
+      <dl class="data">
+        {company.map((d) => <div><dt>{d.label}</dt><dd>{d.value}</dd></div>)}
+      </dl>
+      <div class="claims">
+        <div>
+          <b>Libro de Reclamaciones</b>
+          <span>Conforme al Código de Protección y Defensa del Consumidor.</span>
+        </div>
+        <a href="/libro-de-reclamaciones" class="btn btn--accent">Ingresar reclamo</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .h2 { max-width: 16ch; margin-bottom: clamp(24px, 3vw, 40px); }
+
+  .hero-stats { display: grid; gap: 10px; list-style: none; }
+  .hero-stats li { display: flex; align-items: baseline; gap: 14px; padding: 16px 20px; border-radius: 20px; background: #ffffff14; }
+  .hero-stats b { min-width: 4.5ch; font: 600 2rem/1 var(--display); letter-spacing: -.04em; }
+  .hero-stats li:nth-child(2) b { color: var(--sky); }
+  .hero-stats span { color: #dbe9f3; font-size: .92rem; }
+
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .story-text h2 { max-width: 14ch; margin-bottom: 20px; }
+  .story-text p { max-width: 50ch; margin-bottom: 14px; color: var(--ink-2); }
+  .story-text blockquote { margin-top: 24px; padding: 20px 22px; border-radius: 20px; background: color-mix(in srgb, var(--sky) 20%, var(--bg)); font: 500 1.15rem/1.4 var(--display); }
+  .story-text cite { display: block; margin-top: 8px; font: 600 .85rem var(--sans); font-style: normal; color: var(--sky-d); }
+  .story-media { position: relative; aspect-ratio: 1 / 1; }
+  .img { position: absolute; overflow: hidden; border-radius: 28px; }
+  .img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .img--a { inset: 0 22% 18% 0; }
+  .img--b { right: 0; bottom: 0; width: 42%; aspect-ratio: 3 / 4; border: 8px solid var(--bg); border-radius: 32px; }
+  .img--b :global(img) { object-position: top; }
+
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; }
+  .timeline li { padding: 22px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+  .year { display: inline-block; margin-bottom: 14px; padding: 6px 12px; border-radius: 99px; background: color-mix(in srgb, var(--sky) 25%, transparent); color: var(--sky-d); font-weight: 700; font-size: .85rem; }
+  .now { background: var(--coral) !important; border-color: var(--coral) !important; color: #fff; }
+  .now .year { background: #ffffff2e; color: #fff; }
+  .now p { color: #fff !important; }
+  .timeline h3 { margin-bottom: 6px; font-size: 1.25rem; }
+  .timeline p { color: var(--ink-2); font-size: .92rem; }
+
+  .values-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .values { display: grid; gap: 10px; }
+  .value { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: baseline; padding: 22px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+  .value h3 { font-size: 1.35rem; color: var(--sky-d); }
+  .value p { color: var(--ink-2); }
+
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .doc { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 12px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); }
+  .doc-photo { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--sky) 25%, var(--bg)); }
+  .doc-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .doc h3 { font-size: 1.3rem; }
+  .role { margin: 2px 0 8px; color: var(--sky-d); font-weight: 600; font-size: .9rem; }
+  .bio { margin-bottom: 10px; color: var(--ink-2); font-size: .9rem; }
+  .license { display: inline-block; padding: 4px 10px; border-radius: 99px; background: var(--bg); font-size: .75rem; font-weight: 700; }
+
+  .company { padding: clamp(24px, 3.4vw, 48px); border-radius: 32px; background: var(--card); border: 1px solid var(--line); }
+  .company .h2 { margin-bottom: 8px; }
+  .note { margin-bottom: 26px; color: var(--ink-2); font-size: .85rem; }
+  .data { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .data div { display: grid; gap: 4px; padding: 14px 18px; border-radius: 16px; background: var(--bg); }
+  dt { font-size: .75rem; font-weight: 700; color: var(--sky-d); }
+  dd { font-weight: 500; }
+  .claims { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, var(--coral) 10%, var(--bg)); }
+  .claims b { display: block; font: 600 1.15rem var(--display); }
+  .claims span { font-size: .88rem; color: var(--ink-2); }
+
+  @media (max-width: 1100px) { .timeline { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) {
+    .story, .values-wrap, .data { grid-template-columns: 1fr; }
+    .value { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } .doc { grid-template-columns: 100px 1fr; } }
+</style>

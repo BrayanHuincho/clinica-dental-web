@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import { site } from "@/data/site";
+const c = site.company;
+
+const blocks = [
+  { title: "Quién trata tus datos", text: `${c.legalName}, con RUC ${c.ruc} y domicilio en ${c.fiscalAddress}.` },
+  { title: "Para qué los usamos", text: "Para agendar y confirmar tus citas, mantener tu historia clínica y enviarte recordatorios de controles." },
+  { title: "Con quién los compartimos", text: "Solo con tu aseguradora, si nos lo pides, y con laboratorios dentales cuando tu tratamiento lo requiere." },
+  { title: "Tus derechos", text: `Puedes pedir acceso, corrección o eliminación de tus datos escribiendo a ${site.email}, según la Ley N.° 29733.` },
+];
+---
+
+<BaseLayout title="Política de privacidad · Alba Estudio Dental" description="Cómo cuidamos tus datos personales.">
+  <PageHero eyebrow="Privacidad" title="Cómo cuidamos <em>tus datos.</em>" />
+  <section class="section">
+    <div class="list">
+      {blocks.map((b) => <article><h2>{b.title}</h2><p>{b.text}</p></article>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list { display: grid; gap: 12px; max-width: 860px; }
+  article { padding: 22px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+  h2 { margin-bottom: 8px; font-size: 1.35rem; }
+  p { color: var(--ink-2); }
+</style>

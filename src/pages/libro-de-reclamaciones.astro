@@ -1,0 +1,72 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import { site } from "@/data/site";
+const c = site.company;
+---
+
+<BaseLayout title="Libro de Reclamaciones · Alba Estudio Dental" description="Libro de Reclamaciones virtual de Alba Estudio Dental S.A.C.">
+  <PageHero
+    eyebrow="Libro de Reclamaciones"
+    title="Cuéntanos qué <em>pasó.</em>"
+    lead={`${c.legalName} · RUC ${c.ruc} · ${c.fiscalAddress}. Respondemos en un plazo máximo de 15 días hábiles.`}
+  />
+
+  <section class="section">
+    <form class="form" data-claims>
+      <fieldset>
+        <legend>1. Tus datos</legend>
+        <div class="grid">
+          <label class="field"><span>Nombre completo</span><input name="nombre" required /></label>
+          <label class="field"><span>DNI / CE</span><input name="doc" required inputmode="numeric" /></label>
+          <label class="field"><span>Celular</span><input name="tel" required inputmode="tel" /></label>
+          <label class="field"><span>Correo</span><input name="email" type="email" required /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Detalle</legend>
+        <div class="kind">
+          <label><input type="radio" name="tipo" value="reclamo" checked /><span><b>Reclamo</b>Disconformidad con el servicio.</span></label>
+          <label><input type="radio" name="tipo" value="queja" /><span><b>Queja</b>Malestar con la atención.</span></label>
+        </div>
+        <label class="field"><span>Describe lo ocurrido</span><textarea name="detalle" rows="5" required></textarea></label>
+        <label class="field"><span>¿Qué solicitas?</span><textarea name="pedido" rows="3" required></textarea></label>
+      </fieldset>
+      <div class="foot">
+        <p>Proyecto de práctica: este formulario no envía datos.</p>
+        <button class="btn btn--accent" type="submit">Enviar reclamo</button>
+      </div>
+      <p class="ok" role="status" hidden>Gracias. Recibirás una copia en tu correo.</p>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-claims]");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    form.querySelector<HTMLElement>(".ok")!.hidden = false;
+    form.reset();
+  });
+</script>
+
+<style>
+  .form { display: grid; gap: 18px; max-width: 900px; padding: clamp(22px, 3vw, 40px); border-radius: 30px; background: var(--card); border: 1px solid var(--line); }
+  fieldset { border: 0; display: grid; gap: 14px; }
+  legend { margin-bottom: 14px; font: 600 1.3rem var(--display); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+  .field input, .field textarea { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 400; outline: none; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--sky-d); }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kind label { display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+  .kind label:has(input:checked) { border-color: var(--sky-d); background: color-mix(in srgb, var(--sky) 18%, var(--bg)); }
+  .kind input { accent-color: var(--sky-d); }
+  .kind b { display: block; }
+  .kind span { font-size: .88rem; color: var(--ink-2); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .foot p { font-size: .85rem; color: var(--ink-2); }
+  .ok { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--sky) 22%, var(--bg)); color: var(--sky-d); font-weight: 600; }
+  @media (max-width: 700px) { .grid, .kind { grid-template-columns: 1fr; } }
+</style>

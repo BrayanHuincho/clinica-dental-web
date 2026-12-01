@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import { doctors, images } from "@/data/content";
+import { site } from "@/data/site";
+---
+
+<section class="hero">
+  <div class="text">
+    <div class="team" data-hero-fade>
+      <div class="avatars">
+        {doctors.map((d) => <Image src={d.photo} alt="" width={80} height={80} />)}
+      </div>
+      <p><b>4 especialistas</b> cuidando sonrisas en Miraflores desde 2011</p>
+    </div>
+
+    <h1 class="title" data-hero-title>
+      Cuidamos tu sonrisa <em>sin prisa</em> y sin dolor.
+    </h1>
+
+    <p class="lead" data-hero-fade>
+      Limpieza completa en 45 minutos, anestesia que casi no se siente
+      y un presupuesto por escrito antes de empezar.
+    </p>
+
+    <div class="cta" data-hero-fade>
+      <a href="/contacto#cita" class="btn btn--accent">Agendar primera visita</a>
+      <a href="/tratamientos" class="link-arrow">Ver tratamientos →</a>
+    </div>
+
+    <ul class="trust" data-hero-fade>
+      <li>Hasta 12 cuotas sin intereses</li>
+      <li>Pacífico · Rímac · La Positiva</li>
+    </ul>
+  </div>
+
+  <div class="visual" data-hero-visual>
+    <div class="photo">
+      <Image src={images.clinica2} alt="Consultorio luminoso de Alba Estudio Dental" widths={[640, 960, 1400]} sizes="(max-width: 1000px) 100vw, 45vw" loading="eager" fetchpriority="high" data-hero-img />
+    </div>
+
+    <div class="card card--doc" data-hero-card>
+      <Image src={doctors[0].photo} alt="" width={96} height={96} />
+      <span><b>{doctors[0].name}</b>Directora clínica</span>
+    </div>
+
+    <div class="card card--rating" data-hero-card>
+      <strong>{site.rating.score}</strong>
+      <span><i aria-hidden="true">★★★★★</i>{site.rating.count} reseñas en Google</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(96px, 13vh, 130px) var(--pad) clamp(24px, 5vh, 48px);
+  }
+
+  /* Equipo */
+  .team { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(18px, 3.5vh, 32px); }
+  .avatars { display: flex; flex-shrink: 0; }
+  .avatars :global(img) { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--bg); margin-left: -10px; }
+  .avatars :global(img:first-child) { margin-left: 0; }
+  .team p { font-size: .88rem; line-height: 1.35; color: var(--ink-2); max-width: 30ch; }
+  .team b { color: var(--ink); font-weight: 700; }
+
+  /* El tamaño del título depende del ancho Y del alto, para que el hero entre completo. */
+  .title { font-size: clamp(2.8rem, min(6.6vw, 11.5vh), 9.5rem); line-height: .95; letter-spacing: -.045em; font-weight: 500; max-width: 12ch; }
+  .lead { max-width: 42ch; margin: clamp(16px, 3vh, 28px) 0 clamp(20px, 4vh, 32px); color: var(--ink-2); font-size: clamp(1rem, 1.1vw, 1.1rem); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: clamp(20px, 4.5vh, 40px); list-style: none; font-size: .82rem; color: var(--ink-2); }
+  .trust li { display: flex; align-items: center; gap: 8px; }
+  .trust li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--sky-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 9px no-repeat; }
+
+  /* Visual */
+  .visual { position: relative; height: min(calc(100svh - 170px), 760px); min-height: 420px; }
+  .photo { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: var(--bg-2); }
+  .photo :global(img) { width: 100%; height: 115%; object-fit: cover; max-width: none; }
+
+  .card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 18px; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); box-shadow: 0 8px 24px -14px #0003; font-size: .8rem; line-height: 1.3; color: var(--ink-2); }
+  .card b { display: block; color: var(--ink); font-size: .9rem; }
+  .card--doc { top: 20px; left: 20px; }
+  .card--doc :global(img) { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; }
+  .card--rating { right: 24px; bottom: 24px; padding: 14px 20px; }
+  .card--rating strong { font: 500 2.2rem/1 var(--display); color: var(--ink); letter-spacing: -.03em; }
+  .card--rating i { display: block; font-style: normal; color: #f0a73a; letter-spacing: 2px; }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 110px; gap: 40px; }
+    .title { font-size: clamp(2.6rem, 11vw, 4.6rem); }
+    .visual { height: 56vh; min-height: 340px; }
+    .card--doc { left: 12px; top: 12px; }
+  }
+</style>

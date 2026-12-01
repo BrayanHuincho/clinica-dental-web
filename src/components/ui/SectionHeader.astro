@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+
+<div class="head">
+  <div class="idx"><p class="eyebrow">{eyebrow}</p></div>
+  <h2 data-split set:html={title} />
+  <div class="extra"><slot /></div>
+</div>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 40px; margin-bottom: 56px; }
+  .idx { flex-basis: 100%; }
+  .eyebrow { margin: 0; }
+  h2 { max-width: 14ch; flex: 1 1 auto; }
+  .extra:empty { display: none; }
+  .extra { margin-left: auto; }
+</style>

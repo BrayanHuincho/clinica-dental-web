@@ -1,0 +1,67 @@
+---
+import { site } from "@/data/site";
+const info = [
+  { label: "Dirección", value: site.address },
+  { label: "Horario", value: site.hours },
+  { label: "Teléfono", value: site.phone },
+];
+---
+
+<section class="section location">
+  <div>
+    <p class="eyebrow">Cómo llegar</p>
+    <h2 data-split>A dos cuadras del <em>parque Kennedy.</em></h2>
+    <ul class="info">
+      {info.map((i) => <li><small>{i.label}</small><span>{i.value}</span></li>)}
+    </ul>
+    <a href="https://maps.google.com/?q=Av.+Larco+742+Miraflores+Lima" target="_blank" rel="noopener" class="btn btn--dark">Abrir en Google Maps</a>
+  </div>
+
+  <div class="map" data-map>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Mapa: la clínica está en Av. Larco, cerca del parque Kennedy">
+      <rect class="bg" width="600" height="420" />
+      <rect class="park" x="330" y="90" width="140" height="110" rx="12" />
+      <text x="400" y="150" class="label">Parque Kennedy</text>
+      <g class="streets">
+        <path d="M0 230 H600" class="main" /><path d="M260 0 V420" class="main" />
+        <path d="M0 80 H600" /><path d="M0 330 H600" /><path d="M120 0 V420" /><path d="M500 0 V420" />
+        <path d="M0 0 L600 420" class="diag" />
+      </g>
+      <text x="270" y="400" class="label label--street" transform="rotate(-90 270 400)">Av. Larco</text>
+      <text x="20" y="222" class="label label--street">Av. Benavides</text>
+      <path class="route" data-map-route d="M500 420 V330 H260 V255" />
+      <g transform="translate(260 250)">
+        <ellipse class="shadow" data-map-shadow cx="0" cy="0" rx="10" ry="4" />
+        <g data-map-pin>
+          <path class="pin" d="M0 0 C-14 -18 -18 -26 -18 -34 a18 18 0 1 1 36 0 c0 8 -4 16 -18 34z" />
+          <circle cx="0" cy="-34" r="6" fill="#fff" />
+        </g>
+      </g>
+    </svg>
+    <span class="here">Alba · piso 3</span>
+  </div>
+</section>
+
+<style>
+  .location { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: clamp(32px, 5vw, 80px); }
+  h2 { max-width: 13ch; }
+  .info { display: grid; gap: 10px; margin: 28px 0; list-style: none; }
+  .info li { display: grid; gap: 2px; padding: 14px 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+  .info small { font-size: .75rem; font-weight: 700; color: var(--sky-d); }
+  .info span { font-weight: 500; }
+
+  .map { position: relative; padding: 8px; border-radius: 30px; background: var(--card); border: 1px solid var(--line); }
+  svg { display: block; width: 100%; border-radius: 24px; }
+  .bg { fill: color-mix(in srgb, var(--sky) 18%, var(--bg)); }
+  .park { fill: var(--sky); opacity: .6; }
+  .streets path { fill: none; stroke: var(--card); stroke-width: 10; }
+  .streets .main { stroke-width: 18; }
+  .streets .diag { stroke-width: 8; }
+  .label { font: 600 11px var(--sans); fill: var(--ink-2); text-anchor: middle; }
+  .label--street { text-anchor: start; }
+  .route { fill: none; stroke: var(--sky-d); stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; }
+  .pin { fill: var(--coral); }
+  .shadow { fill: #0003; }
+  .here { position: absolute; left: 24px; bottom: 24px; padding: 8px 14px; border-radius: 99px; background: var(--coral); color: #fff; font-size: .82rem; font-weight: 700; }
+  @media (max-width: 1000px) { .location { grid-template-columns: 1fr; } }
+</style>

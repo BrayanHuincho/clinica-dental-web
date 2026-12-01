@@ -1,0 +1,34 @@
+/* Design tokens — única fuente de verdad para color, tipo y movimiento. */
+:root {
+  --bg: #f6f3ee;
+  --bg-2: #ece7df;
+  --ink: #1e1e1e;
+  --ink-2: #5d5a55;
+  --line: #d8d2c8;
+  --sky: #9ccbe6;
+  --sky-d: #2a6f9e;
+  --coral: #e2775f;
+  --card: #fffdf9;
+  --on-sky: #0d2433;
+
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+
+  --pad: clamp(16px, 5vw, 72px);
+  --section-y: clamp(44px, 4.5vw, 76px);
+  --r: 18px;
+  --r-lg: 24px;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #131413;
+  --bg-2: #1b1d1c;
+  --ink: #f1ede6;
+  --ink-2: #a8a39b;
+  --line: #2f322f;
+  --sky: #6fa9cf;
+  --sky-d: #9fd0ef;
+  --card: #1c1e1d;
+}

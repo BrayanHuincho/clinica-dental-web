@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import Booking from "@/components/sections/Booking.astro";
+import Location from "@/components/sections/Location.astro";
+import { site } from "@/data/site";
+
+const channels = [
+  { label: "WhatsApp", value: site.whatsapp, note: "Respuesta en minutos", href: "https://wa.me/51987654321", main: true },
+  { label: "Teléfono", value: site.phone, note: "Lun–Sáb", href: `tel:${site.phone.replace(/\D/g, "")}` },
+  { label: "Correo", value: site.email, note: "Para presupuestos", href: `mailto:${site.email}` },
+];
+
+const hours = [
+  { day: "Lunes a viernes", time: "9:00 – 20:00" },
+  { day: "Sábado", time: "9:00 – 14:00" },
+  { day: "Domingo", time: "Cerrado" },
+];
+---
+
+<BaseLayout title="Contacto y reservas · Alba Estudio Dental" description="Reserva tu cita en línea, escríbenos por WhatsApp o visítanos en Av. Larco 742, Miraflores.">
+  <PageHero
+    eyebrow="Contacto"
+    title="Hablemos de <em>tu sonrisa.</em>"
+    lead="Reserva en línea en menos de un minuto, escríbenos o llámanos. Respondemos el mismo día de lunes a sábado."
+  >
+    <div class="cta" data-hero-fade>
+      <a href="#cita" class="btn btn--accent">Reservar ahora</a>
+    </div>
+
+    <div slot="aside" class="aside">
+      <ul class="channels">
+        {channels.map((c) => (
+          <li>
+            <a href={c.href} class:list={["channel", { main: c.main }]}>
+              <small>{c.label}</small>
+              <b>{c.value}</b>
+              <span>{c.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <table class="hours">
+        <caption>Horario de atención</caption>
+        <tbody>
+          {hours.map((h) => <tr><th scope="row">{h.day}</th><td>{h.time}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </PageHero>
+
+  <Booking />
+  <Location />
+</BaseLayout>
+
+<style>
+  .cta { margin-top: 28px; }
+  .aside { display: grid; gap: 10px; }
+  .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; }
+  .channel { display: grid; gap: 2px; height: 100%; padding: 16px; border-radius: 20px; background: var(--card); color: var(--ink); transition: translate .3s var(--ease); }
+  .channel:hover { translate: 0 -3px; }
+  .channel small { font-size: .74rem; font-weight: 700; color: var(--sky-d); }
+  .channel b { font: 600 1rem/1.25 var(--display); word-break: break-word; }
+  .channel span { font-size: .78rem; color: var(--ink-2); }
+  .channel.main { background: var(--coral); color: #fff; }
+  .channel.main small, .channel.main span { color: #fff; opacity: .9; }
+
+  .hours { width: 100%; border-collapse: separate; border-spacing: 0; padding: 14px 18px; border-radius: 20px; background: #ffffff14; }
+  .hours caption { padding: 0 0 8px; text-align: left; font-size: .82rem; font-weight: 700; color: #dbe9f3; caption-side: top; }
+  .hours th, .hours td { padding: 8px 0; border-top: 1px solid #ffffff22; text-align: left; font-weight: 500; }
+  .hours td { text-align: right; font-weight: 700; }
+  .hours tr:first-child th, .hours tr:first-child td { border-top: 0; }
+
+  @media (max-width: 640px) { .channels { grid-template-columns: 1fr; } }
+</style>

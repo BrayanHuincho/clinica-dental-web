@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { doctors } from "@/data/content";
+
+const bios = [
+  "Rehabilita sonrisas completas con coronas y carillas. 18 años de experiencia.",
+  "Especialista en alineadores invisibles. Más de 900 casos terminados.",
+  "Atiende a niños desde el primer diente, con paciencia y mucho juego.",
+  "Implantes guiados por computadora y cirugía con sedación consciente.",
+];
+---
+
+<section class="section" id="equipo">
+  <SectionHeader eyebrow="Equipo" title="Las manos que te <em>van a atender.</em>">
+    <div class="hint">
+      <p>Todos colegiados en el Colegio Odontológico del Perú.</p>
+      <a href="/nosotros#equipo" class="link-arrow">Conoce al equipo →</a>
+    </div>
+  </SectionHeader>
+
+  <div class="grid">
+    {doctors.map((d, i) => (
+      <article class="doc" data-doc tabindex="0">
+        <Image src={d.photo} alt={d.name} widths={[360, 640]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 23vw" />
+        {i === 0 && <span class="badge">Directora</span>}
+        <div class="info">
+          <h3>{d.name}</h3>
+          <p class="role">{d.role}</p>
+          <div class="more">
+            <div>
+              <p>{bios[i]}</p>
+              <span class="license">{d.license}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hint { max-width: 32ch; color: var(--ink-2); font-size: .92rem; }
+  .hint p { margin-bottom: 10px; }
+  .hint a { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.4vw, 18px); }
+
+  /* Foto a sangre; la información sube desde abajo al pasar el mouse. La foto no se mueve. */
+  .doc { position: relative; aspect-ratio: 3 / 4; border-radius: 26px; overflow: hidden; background: color-mix(in srgb, var(--sky) 25%, var(--bg)); outline-offset: 4px; }
+  .doc :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .badge { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 99px; background: var(--coral); color: #fff; font-size: .75rem; font-weight: 700; }
+
+  .info { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 16px 18px; border-radius: 20px; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px); }
+  h3 { font-size: 1.2rem; }
+  .role { margin-top: 2px; font-size: .86rem; font-weight: 600; color: var(--sky-d); }
+
+  .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--ease), opacity .4s, margin .5s var(--ease); }
+  .more > * { overflow: hidden; }
+  .more p { font-size: .86rem; line-height: 1.45; color: var(--ink-2); }
+  .license { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--sky) 28%, transparent); color: var(--sky-d); font-size: .72rem; font-weight: 700; }
+  .doc:hover .more, .doc:focus-within .more { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; }
+
+  @media (hover: none) { .more { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .doc { aspect-ratio: 4 / 4.4; } }
+</style>

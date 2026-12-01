@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import { images } from "@/data/content";
+
+/** Cómo es una sesión de blanqueamiento, minuto a minuto. */
+const session = [
+  { t: "0 min", title: "Revisión y color inicial", text: "Medimos el tono de tus dientes y revisamos que no haya caries ni sensibilidad." },
+  { t: "10 min", title: "Protegemos tus encías", text: "Colocamos una barrera suave para que el gel solo toque el esmalte." },
+  { t: "20 min", title: "Gel + luz LED", text: "Tres aplicaciones cortas. Puedes escuchar música o ver una serie." },
+  { t: "60 min", title: "Tu nuevo tono", text: "Comparamos el antes y el después y te llevas un kit para mantenerlo." },
+];
+---
+
+<section class="section whitening" data-session>
+  <div class="media">
+    <Image src={images.sonrisa} alt="Paciente sonriendo después de su blanqueamiento" widths={[500, 900]} sizes="(max-width: 1000px) 92vw, 40vw" />
+    <div class="price">
+      <small>Sesión completa</small>
+      <b>S/ 650</b>
+      <span>Incluye kit para casa</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <p class="eyebrow">Blanqueamiento</p>
+    <h2 data-split>Así es tu sesión, <em>minuto a minuto.</em></h2>
+
+    <ol class="steps">
+      {session.map((s) => (
+        <li data-session-step>
+          <span class="time">{s.t}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <a href="/contacto#cita" class="btn btn--accent">Reservar blanqueamiento</a>
+  </div>
+</section>
+
+<style>
+  .whitening { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(32px, 5vw, 80px); }
+
+  .media { position: relative; }
+  .media :global(img) { width: 100%; aspect-ratio: 4 / 4.6; max-height: 80vh; object-fit: cover; border-radius: 30px; }
+  .price { position: absolute; right: 18px; bottom: 18px; display: grid; padding: 16px 20px; border-radius: 20px; background: var(--coral); color: #fff; line-height: 1.2; }
+  .price small { font-size: .78rem; opacity: .85; }
+  .price b { font: 600 2rem/1.1 var(--display); letter-spacing: -.03em; }
+  .price span { font-size: .8rem; opacity: .9; }
+
+  h2 { max-width: 13ch; margin-bottom: 28px; }
+
+  .steps { list-style: none; display: grid; margin-bottom: 30px; }
+  .steps li { position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 18px; padding: 0 0 22px; }
+  /* línea vertical que une los momentos */
+  .steps li::before { content: ""; position: absolute; left: 40px; top: 34px; bottom: 0; width: 2px; background: color-mix(in srgb, var(--sky) 60%, transparent); }
+  .steps li:last-child::before { display: none; }
+  .time { position: relative; z-index: 1; align-self: start; justify-self: center; padding: 7px 0; width: 82px; border-radius: 99px; background: color-mix(in srgb, var(--sky) 30%, var(--bg)); color: var(--sky-d); text-align: center; font-size: .82rem; font-weight: 700; }
+  .steps li:last-child .time { background: var(--coral); color: #fff; }
+  h3 { font-size: 1.2rem; margin: 4px 0 4px; }
+  .steps p { color: var(--ink-2); font-size: .93rem; max-width: 46ch; }
+
+  @media (max-width: 1000px) {
+    .whitening { grid-template-columns: 1fr; }
+    .media :global(img) { aspect-ratio: 4 / 3; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { reviews } from "@/data/content";
+import { site } from "@/data/site";
+
+// Dos filas que se mueven en sentidos opuestos. Cada fila se duplica para el loop infinito.
+const rowA = [...reviews, ...reviews];
+const rowB = [...reviews.slice().reverse(), ...reviews.slice().reverse()];
+const rows = [{ items: rowA, dir: 1 }, { items: rowB, dir: -1 }];
+---
+
+<section class="section reviews" data-reviews>
+  <SectionHeader eyebrow="Testimonios" title="Lo que dicen <em>después.</em>">
+    <div class="score">
+      <strong>{site.rating.score}</strong>
+      <span><i aria-hidden="true">★★★★★</i>{site.rating.count} reseñas en Google</span>
+    </div>
+  </SectionHeader>
+
+  <div class="rows">
+    {rows.map((row) => (
+      <div class="row" data-review-row data-dir={row.dir}>
+        <div class="track" data-review-track>
+          {row.items.map((r, i) => (
+            <figure class:list={["card", r.variant && `card--${r.variant}`]} aria-hidden={i >= reviews.length ? "true" : undefined}>
+              <i class="stars" aria-label="5 de 5 estrellas">★★★★★</i>
+              <blockquote>{r.quote}</blockquote>
+              <figcaption>
+                <Image src={r.photo} alt="" width={88} height={88} />
+                <span><b>{r.author}</b>{r.treatment}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .reviews { overflow: hidden; }
+  .score { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); font-size: .82rem; color: var(--ink-2); line-height: 1.3; }
+  .score strong { font: 600 2rem/1 var(--display); color: var(--ink); letter-spacing: -.03em; }
+  .score i { display: block; font-style: normal; color: #f0a73a; letter-spacing: 2px; }
+
+  /* Las filas salen del margen para que el movimiento cruce toda la pantalla */
+  .rows { display: grid; gap: 16px; margin: 0 calc(var(--pad) * -1); }
+  .row { overflow: hidden; }
+  .track { display: flex; gap: 16px; width: max-content; padding: 4px 0; }
+
+  .card { display: flex; flex-direction: column; gap: 14px; width: 380px; margin: 0; padding: 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); transition: border-color .3s, translate .4s var(--ease); }
+  .card:hover { border-color: var(--sky); translate: 0 -4px; }
+  .stars { font-style: normal; color: #f0a73a; letter-spacing: 2px; font-size: .9rem; }
+  blockquote { flex: 1; font: 500 1.12rem/1.4 var(--display); letter-spacing: -.01em; }
+  figcaption { display: flex; align-items: center; gap: 12px; font-size: .84rem; color: var(--ink-2); }
+  figcaption :global(img) { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+  figcaption b { display: block; color: var(--ink); }
+
+  .card--accent { background: var(--sky-d); border-color: var(--sky-d); color: #fff; }
+  .card--dark { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .card--accent .stars, .card--dark .stars { color: #fff; }
+  .card--accent figcaption, .card--accent figcaption b, .card--dark figcaption, .card--dark figcaption b { color: #fff; }
+
+  @media (max-width: 560px) { .card { width: 300px; } }
+</style>

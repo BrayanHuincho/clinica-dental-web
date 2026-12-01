@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import { images } from "@/data/content";
+const facts = [
+  { k: "1", unit: "sesión", v: "de 60 minutos", tone: "sky" },
+  { k: "8", unit: "tonos", v: "más claro", tone: "coral" },
+  { k: "0", unit: "", v: "sensibilidad de rebote", tone: "sky" },
+];
+---
+
+<section class="section ba">
+  <div class="panel">
+    <div class="text">
+      <p class="eyebrow">Antes y después</p>
+      <h2 data-split>Arrastra y <em>compara.</em></h2>
+      <p class="lead">Un blanqueamiento en consultorio, en una sola visita. Desliza el control o usa los botones.</p>
+
+      <ul class="facts">
+        {facts.map((f) => (
+          <li class={`tone-${f.tone}`} data-ba-fact>
+            <b>{f.k}<small>{f.unit}</small></b>
+            <span>{f.v}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Ver foto">
+          <button type="button" data-ba-set="100" aria-pressed="false">Antes</button>
+          <button type="button" data-ba-set="50" aria-pressed="true">Ambos</button>
+          <button type="button" data-ba-set="0" aria-pressed="false">Después</button>
+        </div>
+        <a href="/contacto#cita" class="btn btn--accent">Quiero este resultado</a>
+      </div>
+    </div>
+
+    <div class="frame" data-ba>
+      <Image class="after" src={images.revision} alt="Sonrisa después del blanqueamiento" widths={[600, 1000]} sizes="(max-width: 1000px) 92vw, 45vw" />
+      <div class="before"><Image src={images.revision} alt="Sonrisa antes del blanqueamiento" widths={[600, 1000]} sizes="(max-width: 1000px) 92vw, 45vw" /></div>
+      <div class="handle" data-ba-handle role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" /></svg></span>
+      </div>
+      <span class="tag tag--l">Antes</span>
+      <span class="tag tag--r">Después</span>
+      <p class="note">Simulación ilustrativa</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: clamp(24px, 4vw, 64px); padding: clamp(14px, 1.6vw, 22px); padding-left: clamp(24px, 4vw, 64px); border-radius: 36px; background: color-mix(in srgb, var(--sky) 22%, var(--bg)); }
+  .text { align-self: center; padding: clamp(16px, 2vw, 32px) 0; }
+  .lead { max-width: 40ch; margin: 16px 0 30px; color: var(--ink-2); }
+
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; list-style: none; margin-bottom: 32px; }
+  .facts li { padding: 0 clamp(16px, 2vw, 28px); }
+  .facts li:first-child { padding-left: 0; }
+  .facts li + li { border-left: 1px solid color-mix(in srgb, var(--sky-d) 25%, transparent); }
+  .facts b { display: flex; align-items: baseline; gap: 6px; font: 600 clamp(2.6rem, 4vw, 3.6rem)/1 var(--display); letter-spacing: -.05em; }
+  .facts small { font: 600 1rem var(--display); letter-spacing: -.01em; }
+  .facts span { display: block; margin-top: 6px; font-size: .85rem; color: var(--ink-2); }
+  .tone-sky b { color: var(--sky-d); }
+  .tone-coral b { color: var(--coral); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .switch { display: flex; padding: 4px; border-radius: 99px; background: var(--card); }
+  .switch button { padding: 10px 16px; border-radius: 99px; font-size: .88rem; font-weight: 600; color: var(--ink-2); transition: background .3s, color .3s; }
+  .switch button[aria-pressed="true"] { background: var(--sky-d); color: #fff; }
+
+  .frame { --pos: 50%; position: relative; min-height: 460px; border-radius: 26px; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
+  .frame :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .frame :global(.after) { filter: brightness(1.06) saturate(.92); }
+  .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .before :global(img) { filter: sepia(.55) saturate(1.5) hue-rotate(-12deg) brightness(.88); }
+
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; }
+  .handle span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--coral); color: #fff; border: 4px solid #fff; }
+  .handle svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tag { position: absolute; top: 16px; padding: 7px 14px; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+  .tag--l { left: 16px; background: #fff; color: #1e1e1e; }
+  .tag--r { right: 16px; background: var(--sky-d); color: #fff; }
+  .note { position: absolute; left: 16px; bottom: 14px; padding: 5px 10px; border-radius: 99px; background: #0006; color: #fff; font-size: .72rem; }
+
+  @media (max-width: 1000px) {
+    .panel { grid-template-columns: 1fr; padding: 22px; }
+    .frame { min-height: 340px; }
+  }
+  @media (max-width: 520px) { .facts { grid-template-columns: 1fr 1fr 1fr; } .facts li { padding: 0 10px; } }
+</style>

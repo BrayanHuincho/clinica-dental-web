@@ -1,0 +1,45 @@
+---
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { plans } from "@/data/content";
+---
+
+<section class="section" id="precios">
+  <SectionHeader eyebrow="Precios" title="Precios claros, <em>sin letra chica.</em>">
+    <p class="hint">Hasta 12 cuotas sin intereses con tarjeta.</p>
+  </SectionHeader>
+
+  <div class="grid" data-pricing>
+    {plans.map((p) => (
+      <article class:list={["plan", { "plan--featured": p.featured }]}>
+        <div class="top">
+          <h3>{p.name}</h3>
+          {p.featured && <span class="badge">La más pedida</span>}
+        </div>
+        <p class="price"><small>S/</small>{p.price}{p.period && <small>{p.period}</small>}</p>
+        <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+        <a href="/contacto#cita" class:list={["btn", p.featured ? "btn--accent" : "btn--line"]}>{p.cta}</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hint { color: var(--ink-2); font-size: .92rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 20px; padding: clamp(26px, 2.6vw, 36px); border-radius: 28px; border: 1px solid var(--line); background: var(--card); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h3 { font-size: 1.3rem; }
+  .price { font: 600 clamp(3rem, 4.4vw, 4rem)/1 var(--display); letter-spacing: -.04em; color: var(--ink); }
+  .price small { margin: 0 4px; font: 600 1rem var(--sans); letter-spacing: 0; color: var(--ink-2); }
+  ul { flex: 1; list-style: none; display: grid; gap: 12px; align-content: start; }
+  li { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+  li::before { content: ""; flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--sky) 35%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a6f9e' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat; }
+
+  .plan--featured { background: var(--sky-d); border-color: var(--sky-d); color: #fff; }
+  .plan--featured .price, .plan--featured h3 { color: #fff; }
+  .plan--featured .price small { color: #ffffffb3; }
+  .plan--featured li::before { background-color: #ffffff2e; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E"); }
+  .badge { padding: 6px 12px; border-radius: 99px; background: var(--coral); color: #fff; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>

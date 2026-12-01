@@ -1,0 +1,65 @@
+---
+/** Fila grande de la página /tratamientos: foto a un lado, toda la información al otro. */
+import { Image } from "astro:assets";
+import type { Treatment } from "@/types";
+
+interface Props { treatment: Treatment; flip?: boolean }
+const { treatment: t, flip = false } = Astro.props;
+---
+
+<article class:list={["row", { flip }]} id={t.slug} data-reveal>
+  <a href={`/tratamientos/${t.slug}`} class="photo" aria-label={`Ver ${t.title}`}>
+    <Image src={t.image} alt={t.alt} widths={[500, 900]} sizes="(max-width: 1000px) 92vw, 42vw" />
+  </a>
+
+  <div class="info">
+    <h2>{t.title}</h2>
+    <p class="long">{t.long}</p>
+
+    <dl class="meta">
+      <div><dt>Duración</dt><dd>{t.duration}</dd></div>
+      <div><dt>Sesiones</dt><dd>{t.sessions}</dd></div>
+      <div class="price"><dt>Precio</dt><dd>{t.price}</dd></div>
+    </dl>
+
+    <ul class="includes">{t.includes.map((i) => <li>{i}</li>)}</ul>
+
+    <div class="actions">
+      <a href={`/tratamientos/${t.slug}`} class="btn btn--dark">Ver detalle</a>
+      <a href="/contacto#cita" class="btn btn--accent">Reservar</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .row { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(24px, 4vw, 64px); padding: 14px; border-radius: 32px; background: var(--card); border: 1px solid var(--line); scroll-margin-top: 100px; }
+  .flip .photo { order: 2; }
+  .photo { height: 100%; min-height: 380px; border-radius: 24px; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1s var(--ease); }
+  .photo:hover :global(img) { scale: 1.04; }
+
+  .info { padding: clamp(10px, 2vw, 30px); }
+  .flip .info { padding-left: clamp(16px, 3vw, 40px); }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .long { max-width: 52ch; margin: 12px 0 22px; color: var(--ink-2); }
+
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .meta div { padding: 12px 14px; border-radius: 16px; background: var(--bg); }
+  dt { font-size: .74rem; font-weight: 700; color: var(--ink-2); }
+  dd { margin-top: 2px; font-weight: 700; font-size: .95rem; }
+  .meta .price { background: color-mix(in srgb, var(--sky) 24%, var(--bg)); }
+  .meta .price dd { color: var(--sky-d); }
+
+  .includes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 24px; }
+  .includes li { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: .84rem; }
+  .includes li::before { content: "✓ "; color: var(--sky-d); font-weight: 800; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 1000px) {
+    .row { grid-template-columns: 1fr; }
+    .flip .photo { order: 0; }
+    .photo { min-height: 260px; }
+    .meta { grid-template-columns: 1fr; }
+  }
+</style>

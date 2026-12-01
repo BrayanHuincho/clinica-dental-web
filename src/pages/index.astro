@@ -1,0 +1,25 @@
+---
+/** Inicio: resumen del sitio. Cada sección enlaza a su página con más detalle. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Benefits from "@/components/sections/Benefits.astro";
+import BeforeAfter from "@/components/sections/BeforeAfter.astro";
+import Faq from "@/components/sections/Faq.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Process from "@/components/sections/Process.astro";
+import Reviews from "@/components/sections/Reviews.astro";
+import Stats from "@/components/sections/Stats.astro";
+import Team from "@/components/sections/Team.astro";
+import Treatments from "@/components/sections/Treatments.astro";
+---
+
+<BaseLayout>
+  <Hero />
+  <Benefits />
+  <Stats />
+  <Treatments limit={4} />
+  <Process />
+  <BeforeAfter />
+  <Team />
+  <Reviews />
+  <Faq />
+</BaseLayout>

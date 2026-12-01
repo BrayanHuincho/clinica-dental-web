@@ -1,0 +1,58 @@
+---
+import "@/styles/base.css";
+import Footer from "@/components/layout/Footer.astro";
+import Nav from "@/components/layout/Nav.astro";
+import Preloader from "@/components/layout/Preloader.astro";
+import { site } from "@/data/site";
+import ogImage from "@/assets/images/clinic/clinica-1.jpg";
+
+interface Props { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props;
+
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: `${site.name} Estudio Dental`,
+  telephone: site.phone,
+  address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: "Lima", addressCountry: "PE" },
+  aggregateRating: { "@type": "AggregateRating", ratingValue: site.rating.score, reviewCount: site.rating.count },
+};
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.src} />
+    <meta name="theme-color" content="#f6f3ee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar, para evitar un parpadeo.
+      try {
+        const t = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="is-loading">
+    <Preloader />
+    <Nav />
+    <main id="top"><slot /></main>
+    <Footer />
+
+    <script>
+      import { initApp } from "@/lib/animations";
+      initApp();
+    </script>
+  </body>
+</html>

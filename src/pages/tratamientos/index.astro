@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import TreatmentRow from "@/components/ui/TreatmentRow.astro";
+import Process from "@/components/sections/Process.astro";
+import { treatments } from "@/data/content";
+---
+
+<BaseLayout title="Tratamientos · Alba Estudio Dental" description="Limpieza, ortodoncia invisible, implantes, blanqueamiento, endodoncia y odontopediatría en Miraflores.">
+  <PageHero
+    eyebrow="Tratamientos"
+    title="Todo lo que necesitas, <em>en un solo lugar.</em>"
+    lead="Duración, sesiones, qué incluye y precio de referencia de cada tratamiento. El monto final lo recibes por escrito en tu primera visita."
+  >
+    <nav slot="aside" class="jump" aria-label="Ir a un tratamiento">
+      <p>Ir directo a:</p>
+      <ul>
+        {treatments.map((t) => (
+          <li><a href={`#${t.slug}`}><span>{t.title}</span><small>{t.price}</small></a></li>
+        ))}
+      </ul>
+    </nav>
+  </PageHero>
+
+  <section class="section list">
+    {treatments.map((t, i) => <TreatmentRow treatment={t} flip={i % 2 === 1} />)}
+  </section>
+
+  <Process />
+</BaseLayout>
+
+<style>
+  .jump { padding: 18px; border-radius: 24px; background: #ffffff14; }
+  .jump p { margin-bottom: 10px; font-size: .82rem; font-weight: 700; color: #dbe9f3; }
+  .jump ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; list-style: none; }
+  .jump a { display: flex; flex-direction: column; padding: 12px 14px; border-radius: 16px; background: var(--card); color: var(--ink); transition: background .3s, color .3s; }
+  .jump a:hover { background: var(--coral); color: #fff; }
+  .jump span { font-weight: 700; font-size: .95rem; }
+  .jump small { font-size: .78rem; opacity: .75; }
+  .list { display: grid; gap: clamp(14px, 1.6vw, 22px); }
+  @media (max-width: 560px) { .jump ul { grid-template-columns: 1fr; } }
+</style>

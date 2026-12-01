@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import Logo from "@/components/ui/Logo.astro";
+import { treatments } from "@/data/content";
+import { navLinks, site } from "@/data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => path.startsWith(href);
+---
+
+<header class="nav" data-nav>
+  <a href="/" class="logo" aria-label="Alba, ir al inicio">
+    <Logo size={40} />
+    <b class="word">{site.name}</b>
+  </a>
+
+  <nav class="links" aria-label="Principal">
+    {navLinks.map((l) => {
+      const hasMega = l.href === "/tratamientos";
+      const hasDrop = hasMega || !!l.children;
+      return (
+        <div class:list={["item", { "has-drop": hasDrop }]}>
+          <a href={l.href} class:list={["top", { "is-active": isActive(l.href) }]} aria-current={isActive(l.href) ? "page" : undefined}>
+            {l.label}
+            {hasDrop && <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>}
+          </a>
+
+          {hasMega && (
+            <div class="panel panel--mega">
+              <div class="mega-grid">
+                {treatments.map((t) => (
+                  <a href={`/tratamientos/${t.slug}`} class="mega-item">
+                    <Image src={t.image} alt="" width={96} height={96} />
+                    <span><b>{t.title}</b><small>{t.price}</small></span>
+                  </a>
+                ))}
+              </div>
+              <div class="mega-foot">
+                <span>¿No sabes cuál necesitas? La primera evaluación cuesta S/ 90.</span>
+                <a href="/tratamientos" class="link-arrow">Ver todos los tratamientos →</a>
+              </div>
+            </div>
+          )}
+
+          {l.children && (
+            <div class="panel">
+              {l.children.map((c) => (
+                <a href={c.href} class="drop-item"><b>{c.label}</b>{c.text && <small>{c.text}</small>}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </nav>
+
+  <div class="actions">
+    <button class="theme" data-theme-toggle aria-label="Cambiar a modo oscuro">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" /><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+    </button>
+    <a href="/contacto#cita" class="btn btn--dark cta">Reservar cita</a>
+    <button class="burger" data-burger aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <a href="/">Inicio</a>
+  {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+  <a href="/contacto#cita">Reservar cita</a>
+  <p>{site.address} · {site.phone}</p>
+</div>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--pad); transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  .nav:global(.is-solid) { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-color: var(--line); }
+
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .word { font: 600 1.6rem/1 var(--display); letter-spacing: -.04em; }
+
+  .links { display: flex; gap: 6px; font-size: .93rem; font-weight: 500; }
+  .item { position: relative; }
+  .top { display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 99px; transition: background .3s, color .3s; }
+  .top:hover, .item:focus-within .top { background: var(--card); }
+  .top.is-active { color: var(--sky-d); font-weight: 700; background: color-mix(in srgb, var(--sky) 22%, transparent); }
+  .chev { width: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .3s; }
+  .item:hover .chev, .item:focus-within .chev { rotate: 180deg; }
+
+  /* Paneles desplegables */
+  .panel { position: absolute; top: calc(100% + 10px); left: 50%; min-width: 280px; padding: 8px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px #0003; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .25s, transform .35s var(--ease), visibility .25s; }
+  .panel::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; }
+  .item:hover .panel, .item:focus-within .panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  .drop-item { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; transition: background .25s; }
+  .drop-item:hover { background: color-mix(in srgb, var(--sky) 18%, transparent); }
+  .drop-item b { font-weight: 700; }
+  .drop-item small { color: var(--ink-2); font-size: .82rem; }
+
+  .panel--mega { width: min(640px, 80vw); padding: 10px; }
+  .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mega-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; transition: background .25s; }
+  .mega-item:hover { background: color-mix(in srgb, var(--sky) 18%, transparent); }
+  .mega-item :global(img) { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+  .mega-item b { display: block; font-weight: 700; }
+  .mega-item small { color: var(--sky-d); font-weight: 600; font-size: .82rem; }
+  .mega-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; padding: 14px; border-radius: 16px; background: var(--bg); font-size: .85rem; color: var(--ink-2); }
+  .mega-foot a { color: var(--ink); white-space: nowrap; }
+
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .theme { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+  .theme svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+  .burger { display: none; position: relative; width: 42px; height: 42px; }
+  .burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--ink); transition: transform .4s var(--ease); }
+  .burger span:first-child { top: 16px; }
+  .burger span:last-child { top: 25px; }
+  .burger[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: var(--pad); background: var(--bg-2); clip-path: circle(0% at calc(100% - 40px) 36px); visibility: hidden; }
+  .menu a { font: 500 2.4rem/1.2 var(--display); letter-spacing: -.03em; }
+  .menu p { margin-top: 32px; color: var(--ink-2); font-size: .9rem; }
+
+  @media (max-width: 1100px) {
+    .links, .cta { display: none; }
+    .burger { display: block; }
+  }
+</style>
