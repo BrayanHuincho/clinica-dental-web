@@ -2,6 +2,8 @@
 
 Sitio web multipágina para una clínica dental (marca ficticia **Alba**), hecho como proyecto de práctica de animación web con **Astro**, **TypeScript**, **GSAP** y **Lenis**.
 
+**Demo:** https://clinica-dental-web-mu.vercel.app/
+
 > Los datos de la clínica (RUC, razón social, teléfonos, reseñas) son inventados. Las fotos son de [Unsplash](https://unsplash.com).
 
 ## Páginas
