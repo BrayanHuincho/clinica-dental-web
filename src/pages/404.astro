@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+---
+
+<BaseLayout title="Página no encontrada · Alba Estudio Dental" description="Esta página no existe.">
+  <PageHero eyebrow="Error 404" title="Esta página <em>no existe.</em>" />
+  <section class="section">
+    <p class="lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+    <div class="actions">
+      <a href="/" class="link-arrow">Volver al inicio →</a>
+      <a href="/tratamientos" class="link-arrow">Ver tratamientos →</a>
+      <a href="/contacto" class="link-arrow">Reservar una cita →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead { max-width: 560px; color: var(--ink-2); font-size: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 24px; }
+</style>
