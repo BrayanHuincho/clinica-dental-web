@@ -22,7 +22,7 @@ const bios = [
   <div class="grid">
     {doctors.map((d, i) => (
       <article class="doc" data-doc tabindex="0">
-        <Image src={d.photo} alt={d.name} widths={[360, 640]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 23vw" />
+        <Image src={d.photo} alt={d.name} widths={[320, 360, 640]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 23vw" format="webp" quality={75} />
         {i === 0 && <span class="badge">Directora</span>}
         <div class="info">
           <h3>{d.name}</h3>

@@ -9,13 +9,13 @@ interface Props { link?: boolean }
   <!-- Foto principal con la directora encima -->
   <figure class="media">
     <div class="photo" data-about-photo>
-      <Image src={images.clinica1} alt="Consultorio de Alba en Av. Larco" widths={[600, 1000, 1400]} sizes="(max-width: 1000px) 92vw, 46vw" data-about-img />
+      <Image src={images.clinica1} alt="Consultorio de Alba en Av. Larco" widths={[320, 600, 1000, 1400]} sizes="(max-width: 1000px) 92vw, 46vw" data-about-img format="webp" quality={75} />
     </div>
     <div class="since" data-about-badge>
       <b>Desde 2011</b><span>Av. Larco, Miraflores</span>
     </div>
     <figcaption class="doc" data-about-doc>
-      <Image src={director.photo} alt={director.name} widths={[200, 360]} sizes="120px" />
+      <Image src={director.photo} alt={director.name} widths={[200, 360]} sizes="120px" format="webp" quality={75} />
       <div>
         <b>{director.name}</b>
         <span>Fundadora y directora clínica</span>

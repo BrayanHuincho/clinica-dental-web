@@ -17,7 +17,7 @@ import { processSteps } from "@/data/content";
     {processSteps.map((s, i) => (
       <article class="step" data-process-step>
         <span class="n">{i + 1}</span>
-        <Image src={s.image} alt={s.alt} widths={[400, 760]} sizes="380px" />
+        <Image src={s.image} alt={s.alt} widths={[320, 400, 760]} sizes="380px" format="webp" quality={75} />
         <h3>{s.title}</h3>
         <p>{s.text}</p>
       </article>

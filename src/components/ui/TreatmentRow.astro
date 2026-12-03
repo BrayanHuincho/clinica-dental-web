@@ -9,7 +9,7 @@ const { treatment: t, flip = false } = Astro.props;
 
 <article class:list={["row", { flip }]} id={t.slug} data-reveal>
   <a href={`/tratamientos/${t.slug}`} class="photo" aria-label={`Ver ${t.title}`}>
-    <Image src={t.image} alt={t.alt} widths={[500, 900]} sizes="(max-width: 1000px) 92vw, 42vw" />
+    <Image src={t.image} alt={t.alt} widths={[320, 500, 900]} sizes="(max-width: 1000px) 92vw, 42vw" format="webp" quality={75} />
   </a>
 
   <div class="info">

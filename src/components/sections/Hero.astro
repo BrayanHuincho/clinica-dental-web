@@ -8,7 +8,7 @@ import { site } from "@/data/site";
   <div class="text">
     <div class="team" data-hero-fade>
       <div class="avatars">
-        {doctors.map((d) => <Image src={d.photo} alt="" width={80} height={80} />)}
+        {doctors.map((d) => <Image src={d.photo} alt="" width={80} height={80} format="webp"  />)}
       </div>
       <p><b>4 especialistas</b> cuidando sonrisas en Miraflores desde 2011</p>
     </div>
@@ -35,11 +35,11 @@ import { site } from "@/data/site";
 
   <div class="visual" data-hero-visual>
     <div class="photo">
-      <Image src={images.clinica2} alt="Consultorio luminoso de Alba Estudio Dental" widths={[640, 960, 1400]} sizes="(max-width: 1000px) 100vw, 45vw" loading="eager" fetchpriority="high" data-hero-img />
+      <Image src={images.clinica2} alt="Consultorio luminoso de Alba Estudio Dental" widths={[320, 640, 960, 1400]} sizes="(max-width: 1000px) 100vw, 45vw" loading="eager" fetchpriority="high" data-hero-img format="webp" quality={75} />
     </div>
 
     <div class="card card--doc" data-hero-card>
-      <Image src={doctors[0].photo} alt="" width={96} height={96} />
+      <Image src={doctors[0].photo} alt="" width={96} height={96} format="webp"  />
       <span><b>{doctors[0].name}</b>Directora clínica</span>
     </div>
 
@@ -94,5 +94,11 @@ import { site } from "@/data/site";
     .title { font-size: clamp(2.6rem, 11vw, 4.6rem); }
     .visual { height: 56vh; min-height: 340px; }
     .card--doc { left: 12px; top: 12px; }
+  }
+  @media (max-width: 600px) {
+    .cta { align-items: stretch; flex-direction: column; gap: 18px; }
+    .cta .btn { width: 100%; }
+    .visual { height: 105vw; min-height: 300px; max-height: 480px; }
+    .card--rating { right: 12px; bottom: 12px; }
   }
 </style>

@@ -19,7 +19,7 @@ export async function initApp() {
   safe("theme", initTheme);
   // La entrada del hero arranca mientras el telón del preloader sube,
   // así nunca se ve la página quieta antes de animarse.
-  await runPreloader(reduce, () => safe("hero", playHeroIntro));
+  await runPreloader(reduce, () => safe("hero", () => { if (!reduce && !window.matchMedia("(pointer: coarse)").matches) playHeroIntro(); }));
 
   const lenis = initSmoothScroll(reduce);
   safe("nav", () => initNav(lenis));

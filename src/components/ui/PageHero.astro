@@ -29,7 +29,7 @@ const hasAside = Astro.slots.has("aside") || !!image;
     {hasAside && (
       <div class="aside" data-hero-fade>
         {image ? (
-          <div class="photo"><Image src={image} alt={imageAlt} widths={[500, 900]} sizes="(max-width: 1000px) 92vw, 40vw" loading="eager" /></div>
+          <div class="photo"><Image src={image} alt={imageAlt} widths={[320, 500, 900]} sizes="(max-width: 1000px) 92vw, 40vw" loading="eager" format="webp" quality={75} /></div>
         ) : (
           <slot name="aside" />
         )}

@@ -16,7 +16,7 @@ import { gallery, galleryFilters } from "@/data/content";
   <div class="grid">
     {gallery.map((g) => (
       <figure class:list={[g.size && `is-${g.size}`]} data-cat={g.category} data-gallery-item>
-        <Image src={g.image} alt={g.caption} widths={[400, 800]} sizes="(max-width: 1000px) 50vw, 25vw" />
+        <Image src={g.image} alt={g.caption} widths={[320, 400, 800]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={75} />
         <figcaption>{g.caption}</figcaption>
       </figure>
     ))}

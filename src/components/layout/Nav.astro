@@ -30,7 +30,7 @@ const isActive = (href: string) => path.startsWith(href);
               <div class="mega-grid">
                 {treatments.map((t) => (
                   <a href={`/tratamientos/${t.slug}`} class="mega-item">
-                    <Image src={t.image} alt="" width={96} height={96} />
+                    <Image src={t.image} alt="" width={96} height={96} format="webp"  />
                     <span><b>{t.title}</b><small>{t.price}</small></span>
                   </a>
                 ))}

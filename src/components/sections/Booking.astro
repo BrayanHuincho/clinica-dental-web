@@ -20,7 +20,7 @@ const steps = ["Tratamiento", "Fecha y hora", "Tus datos"];
 
     <div class="contact">
       <span>¿Prefieres llamar?</span>
-      <a href={`tel:${site.phone.replace(/D/g, "")}`} class="link-arrow">{site.phone}</a>
+      <a href={`tel:${site.phone.replace(/\D/g, "")}`} class="link-arrow">{site.phone}</a>
     </div>
   </div>
 
